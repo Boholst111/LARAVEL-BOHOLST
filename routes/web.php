@@ -13,6 +13,20 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+#Route::get('/{any?}', function () {
+  #  return view('welcome');
+#})->where('any', '^(?!api).*$');
+
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+
+ Route::get('/home', function () {
+    return view('home');
+ });
+ use App\Http\Controllers\TeacherController;
+
+// Teacher Routes
+Route::get('/teachers', [TeacherController::class, 'index'])->name('teachers.index');
+Route::post('/teachers', [TeacherController::class, 'store'])->name('teachers.store');
+
