@@ -12,4 +12,9 @@ require('./bootstrap');
  * or customize the JavaScript scaffolding to fit your unique needs.
  */
 
-require('./components/Routers');
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import Router from './components/Router';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Router />);

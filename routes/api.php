@@ -14,6 +14,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+// Expose students data for React frontend
+use App\Http\Controllers\StudentController;
+Route::get('/students', [StudentController::class, 'index']);
