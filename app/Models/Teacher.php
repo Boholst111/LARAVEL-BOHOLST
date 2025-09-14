@@ -9,10 +9,11 @@ class Teacher extends Model
 {
     use HasFactory;
 
-    // Table name (optional if it follows plural convention)
-    protected $table = 'teachers';
-
-    // Fields allowed for mass assignment
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
     protected $fillable = [
         'name',
         'email',
